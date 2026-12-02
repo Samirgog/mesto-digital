@@ -8,8 +8,8 @@
 <link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="shortcut icon" href="/favicon.ico?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<title>МЕСТО — приложения для кафе и ресторанов</title>
-<meta name="description" content="Своё приложение для доставки, бронирования столов, заказа по QR и бонусов. Подключаем к кассе iiko и другим системам. Без процента с заказов.">
+<title>МЕСТО — приложения для бизнеса</title>
+<meta name="description" content="Своё приложение для кафе, магазинов, цветов, салонов и студий: заказы, доставка, запись, бонусы и оплата. Без процента с заказов.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -109,28 +109,27 @@
   .step h3{font-size:20px;margin:14px 0 8px}
   .step p{margin:0;color:var(--muted);font-size:15.5px}
 
+  /* who for */
+  .who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tile{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;color:#fff}
+  .tile img{width:100%;height:100%;object-fit:cover}
+  .tile:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,18,15,.05) 15%,rgba(20,18,15,.6) 62%,rgba(20,18,15,.88))}
+  .tile div{position:absolute;z-index:1;left:22px;right:22px;bottom:18px;font-size:15px;line-height:1.4}
+  .tile h3{font-size:21px;margin-bottom:4px}
+
   /* pricing */
   .pricing{background:#ece6dc}
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-  .plan{background:var(--card);border-radius:24px;padding:30px 28px;display:flex;flex-direction:column;border:1px solid var(--line)}
-  .plan.best{background:var(--dark);color:#f3efe8;border-color:var(--dark);position:relative}
-  .badge{position:absolute;top:22px;right:22px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px}
-  .plan h3{font-size:22px}
-  .plan .for{font-size:15px;color:var(--muted);margin:6px 0 22px;min-height:46px}
-  .plan.best .for,.plan.best li{color:#cfc8bd}
-  .price{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
-  .monthly{margin:8px 0 22px;font-size:15px;color:var(--muted)}
-  .plan.best .monthly{color:#cfc8bd}
-  .plan ul{list-style:none;padding:20px 0 0;margin:0 0 26px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:15.5px}
-  .plan.best ul{border-color:rgba(243,239,232,.18)}
-  .plan li{padding-left:24px;position:relative}
-  .plan li:before{content:"";position:absolute;left:2px;top:8px;width:11px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
-  .plan.best li:before{border-color:#e39b78}
-  .plan .btn{margin-top:auto;justify-content:center}
-  .plan.best .btn{background:#f3efe8;color:var(--dark)}
-  .plan.best .btn:hover{background:var(--accent);color:#fff}
-  .price-note{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 30px;font-size:15px;color:var(--muted)}
-  .price-note b{color:var(--ink)}
+  .pricing .head{margin-bottom:40px}
+  .factors{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .factors div{border-top:2px solid var(--ink);padding-top:18px}
+  .factors h3{font-size:20px;margin-bottom:8px}
+  .factors p{margin:0;color:var(--muted);font-size:15.5px}
+  .pricing .btn{margin-top:40px}
+
+  /* demo switch */
+  .tabs{display:inline-flex;gap:4px;margin-top:26px;padding:5px;border-radius:999px;background:#e9e2d7}
+  .tabs button{border:0;background:none;font:inherit;font-size:15px;font-weight:700;color:var(--muted);padding:10px 20px;border-radius:999px;cursor:pointer}
+  .tabs button[aria-pressed=true]{background:var(--card);color:var(--ink)}
 
   /* compare */
   .compare{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -188,7 +187,7 @@
     .phone{width:220px;height:450px;bottom:-24px;border-radius:38px;padding:8px}
     .phone .scr{border-radius:31px}
     .head{flex-direction:column;align-items:start;gap:18px}
-    .dirs,.plans{grid-template-columns:1fr 1fr}
+    .dirs,.who{grid-template-columns:1fr 1fr}
     .steps{grid-template-columns:1fr 1fr}
     .int-photo{height:340px;order:-1}
     .cmp-photo{height:320px}
@@ -204,7 +203,11 @@
     .phone{width:180px;height:370px;bottom:0;border-radius:32px;padding:7px}
     .phone .scr{border-radius:26px}
     .hero-tag{display:none}
-    .dirs,.plans,.steps,.flow{grid-template-columns:1fr}
+    .dirs,.steps,.flow,.factors{grid-template-columns:1fr}
+    .who{gap:10px}
+    .tile{aspect-ratio:1;border-radius:18px}
+    .tile div{left:14px;right:14px;bottom:12px;font-size:13px}
+    .tile h3{font-size:16px}
     .demo-phone{width:300px;height:610px}
     .cmp-row{grid-template-columns:1.2fr 1fr 1fr;font-size:14.5px;gap:8px}
     .contact-box{border-radius:24px}
@@ -217,10 +220,11 @@
   <div class="wrap nav">
     <a class="logo" href="#top">МЕСТО<i>.</i></a>
     <nav class="links" id="links">
+      <a href="#who">Для кого</a>
       <a href="#what">Что делаем</a>
       <a href="#integr">Интеграции</a>
       <a href="#demo">Демо</a>
-      <a href="#pricing">Тарифы</a>
+      <a href="#pricing">Стоимость</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <a class="btn btn-dark" href="#contact">Обсудить проект</a>
@@ -233,9 +237,9 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div data-reveal>
-        <div class="kicker">Цифровые продукты для заведений</div>
-        <h1>Своё приложение для <span>вашего кафе</span></h1>
-        <p class="lead">Доставка, бронирование столов, заказ по QR и бонусы гостей — под вашим брендом. Подключаем к кассе, принимаем оплату на ваш счёт и не берём процент с заказов.</p>
+        <div class="kicker">Приложения для бизнеса</div>
+        <h1>Своё приложение для <span>вашего дела</span></h1>
+        <p class="lead">Кафе, цветы, магазин, салон или студия: клиенты заказывают, записываются и копят бонусы в приложении под вашим брендом. Оплата идёт на ваш счёт, процент с заказов не берём.</p>
         <div class="hero-cta">
           <a class="btn btn-dark" href="#contact">Обсудить проект →</a>
           <a class="btn btn-line" href="#demo">Попробовать демо</a>
@@ -243,13 +247,33 @@
         <div class="hero-facts">
           <div><b>0%</b><span>комиссии с заказов</span></div>
           <div><b>от 3 недель</b><span>до запуска</span></div>
-          <div><b>iiko и др.</b><span>интеграция с кассой</span></div>
+          <div><b>Касса</b><span>и учёт подключаются</span></div>
         </div>
       </div>
       <div class="hero-visual" data-reveal>
-        <div class="hero-photo"><img src="img/people.jpg" alt="Гости в ресторане"></div>
-        <div class="hero-tag"><b>Новый заказ · 1 840 ₽</b>Доставка, оплачено по СБП</div>
-        <div class="phone"><div class="scr"><iframe src="demo/index.html" title="Демо приложения"></iframe></div></div>
+        <div class="hero-photo"><img src="img/hero-florist.jpg" alt="Флорист за работой в мастерской"></div>
+        <div class="hero-tag"><b>Новый заказ: букет</b>Доставка, оплачено по СБП</div>
+        <div class="phone"><div class="scr"><iframe src="demo/index.html?d=lepestok" title="Демо приложения"></iframe></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="who" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <div>
+          <div class="kicker">Для кого</div>
+          <h2>Подстраиваем под<br>ваш бизнес</h2>
+        </div>
+        <p class="lead">Основа общая, а каталог, запись, слова и оформление — под вашу сферу.</p>
+      </div>
+      <div class="who">
+        <div class="tile" data-reveal><img src="img/dining.jpg" alt="Зал ресторана" loading="lazy"><div><h3>Кафе и рестораны</h3>Доставка, брони, заказ за столом</div></div>
+        <div class="tile" data-reveal><img src="img/flowers.jpg" alt="Цветы в корзинах" loading="lazy"><div><h3>Цветочные магазины</h3>Букеты к дате и времени</div></div>
+        <div class="tile" data-reveal><img src="img/salon-room.jpg" alt="Зал салона красоты" loading="lazy"><div><h3>Салоны и барбершопы</h3>Запись к мастеру</div></div>
+        <div class="tile" data-reveal><img src="img/shop.jpg" alt="Магазин одежды" loading="lazy"><div><h3>Магазины</h3>Каталог, наличие, самовывоз</div></div>
+        <div class="tile" data-reveal><img src="img/yoga.jpg" alt="Занятие в студии йоги" loading="lazy"><div><h3>Студии и фитнес</h3>Расписание и запись на занятия</div></div>
+        <div class="tile" data-reveal><img src="img/gifts.jpg" alt="Подарок в коробке" loading="lazy"><div><h3>Подарки и своё дело</h3>Заказы без маркетплейсов</div></div>
       </div>
     </div>
   </section>
@@ -259,17 +283,17 @@
       <div class="head" data-reveal>
         <div>
           <div class="kicker">Что делаем</div>
-          <h2>Под задачу вашего<br>заведения</h2>
+          <h2>Что умеет<br>приложение</h2>
         </div>
         <p class="lead">Можно начать с одного — например, доставки — и добавлять остальное, когда понадобится. Всё работает в одном приложении.</p>
       </div>
       <div class="dirs">
-        <article class="dir" data-reveal><div class="ph"><img src="img/delivery.jpg" alt="Пакет с заказом" loading="lazy"></div><div class="tx"><h3>Доставка и самовывоз</h3><p>Меню с фото, корзина, адрес и зона доставки, статус заказа. Гость ставит приложение на телефон без App Store.</p></div></article>
-        <article class="dir" data-reveal><div class="ph"><img src="img/booking.jpg" alt="Табличка Reserved на столе" loading="lazy"></div><div class="tx"><h3>Бронирование столов</h3><p>Гость выбирает дату, время и количество гостей, администратор подтверждает бронь в один клик. Без звонков и путаницы.</p></div></article>
-        <article class="dir" data-reveal><div class="ph"><img src="img/qr.jpg" alt="QR-код на столе" loading="lazy"></div><div class="tx"><h3>Заказ по QR за столом</h3><p>Гость сканирует код, заказывает и платит со своего телефона. Официант не ждёт, кухня получает заказ сразу.</p></div></article>
-        <article class="dir" data-reveal><div class="ph"><img src="img/coffee.jpg" alt="Бариста в кофейне" loading="lazy"></div><div class="tx"><h3>Бонусы и лояльность</h3><p>Кешбэк баллами, акции, промокоды и подарки на день рождения. Гости возвращаются к вам, а не в агрегатор.</p></div></article>
+        <article class="dir" data-reveal><div class="ph"><img src="img/delivery.jpg" alt="Пакет с заказом" loading="lazy"></div><div class="tx"><h3>Доставка и самовывоз</h3><p>Каталог с фото, корзина, адрес и зона доставки, статус заказа. Клиент ставит приложение на телефон без App Store.</p></div></article>
+        <article class="dir" data-reveal><div class="ph"><img src="img/salon.jpg" alt="Мастер укладывает волосы клиенту" loading="lazy"></div><div class="tx"><h3>Запись и бронирование</h3><p>Клиент выбирает мастера, занятие или столик, дату и время. Администратор подтверждает в один клик, без звонков и путаницы.</p></div></article>
+        <article class="dir" data-reveal><div class="ph"><img src="img/qr.jpg" alt="QR-код на столе" loading="lazy"></div><div class="tx"><h3>Заказ по QR-коду</h3><p>На столе, витрине или упаковке. Клиент сканирует код, заказывает и платит со своего телефона.</p></div></article>
+        <article class="dir" data-reveal><div class="ph"><img src="img/boutique.jpg" alt="Небольшой магазин одежды" loading="lazy"></div><div class="tx"><h3>Бонусы и лояльность</h3><p>Кешбэк баллами, акции, промокоды и подарки на день рождения. Клиенты возвращаются к вам, а не на чужую площадку.</p></div></article>
         <article class="dir" data-reveal><div class="ph"><img src="img/pay.jpg" alt="Оплата телефоном" loading="lazy"></div><div class="tx"><h3>Онлайн-оплата</h3><p>СБП и карты, деньги сразу на ваш расчётный счёт, чеки пробиваются автоматически. Оплата курьеру тоже остаётся.</p></div></article>
-        <article class="dir" data-reveal><div class="ph"><img src="img/kitchen.jpg" alt="Повар на кухне" loading="lazy"></div><div class="tx"><h3>Кабинет для кафе</h3><p>Заказы со звуком на планшете или сразу в кассе, стоп-лист, пауза приёма и итоги дня. Персонал разберётся за 10 минут.</p></div></article>
+        <article class="dir" data-reveal><div class="ph"><img src="img/seller.jpg" alt="Сотрудница магазина с планшетом" loading="lazy"></div><div class="tx"><h3>Кабинет для сотрудников</h3><p>Заказы со звуком на планшете или сразу в кассе, наличие товаров, пауза приёма и итоги дня. Разберутся за 10 минут.</p></div></article>
       </div>
     </div>
   </section>
@@ -279,32 +303,33 @@
       <div data-reveal>
         <div class="kicker">Интеграции</div>
         <h2>Работает с вашей кассой, а не рядом с ней</h2>
-        <p class="lead" style="margin-top:18px">Меню, цены и стоп-лист приходят из кассы сами. Заказ из приложения попадает на кассу и кухню как обычный — персоналу ничего не нужно переносить вручную.</p>
+        <p class="lead" style="margin-top:18px">Товары, цены и наличие приходят из кассы сами. Заказ из приложения попадает туда же как обычный — сотрудникам ничего не нужно переносить вручную.</p>
         <div class="groups">
           <div class="group"><h4>Кассы и учёт</h4><div class="chips"><span class="chip main">iiko</span><span class="chip">r_keeper</span><span class="chip">Poster</span><span class="chip">Saby Presto</span><span class="chip">Frontpad</span></div></div>
           <div class="group"><h4>Оплата</h4><div class="chips"><span class="chip">СБП</span><span class="chip">ЮKassa</span><span class="chip">Т-Банк</span><span class="chip">Сбербанк</span></div></div>
           <div class="group"><h4>Уведомления и бонусы</h4><div class="chips"><span class="chip">Telegram</span><span class="chip">iikoCard</span><span class="chip">SMS</span></div></div>
         </div>
-        <p class="int-note">Другая касса? Если у неё есть открытый API — подключим. Проверим вашу систему за один созвон.</p>
+        <p class="int-note">Другая касса, 1С, МойСклад или система записи? Если у неё есть открытый API — подключим. Проверим вашу за один созвон.</p>
       </div>
-      <div class="int-photo" data-reveal><img src="img/app.jpg" alt="Заказ еды в приложении" loading="lazy"></div>
+      <div class="int-photo" data-reveal><img src="img/orders.jpg" alt="Владелица магазина собирает онлайн-заказы" loading="lazy"></div>
     </div>
   </section>
 
   <section id="demo">
     <div class="wrap demo-grid">
-      <div class="demo-phone" data-reveal><div class="scr"><iframe src="demo/index.html" title="Демо приложения для заведения" loading="lazy"></iframe></div></div>
+      <div class="demo-phone" data-reveal><div class="scr"><iframe id="demoFrame" src="demo/index.html?d=bumbum" title="Демо приложения" loading="lazy"></iframe></div></div>
       <div data-reveal>
         <div class="kicker">Попробуйте сами</div>
-        <h2>Так выглядит приложение для гостей</h2>
-        <p class="lead" style="margin-top:18px">Это рабочая демо-версия: листайте меню, добавляйте блюда, оформляйте заказ. Для вашего заведения сделаем то же самое с вашим меню, фото и фирменным стилем.</p>
+        <h2>Так выглядит приложение для клиентов</h2>
+        <p class="lead" style="margin-top:18px">Это рабочие демо-версии: листайте каталог, собирайте корзину, оформляйте заказ. Для вас сделаем так же, с вашими товарами, фото и фирменным стилем.</p>
+        <div class="tabs" id="tabs"><button type="button" data-d="bumbum" aria-pressed="true">Кафе</button><button type="button" data-d="lepestok" aria-pressed="false">Цветы</button></div>
         <ul class="ticks">
-          <li>Меню с фото, поиск и акции</li>
+          <li>Каталог с фото, поиск и акции</li>
           <li>Доставка или самовывоз, время и зона доставки</li>
           <li>Бонусы, промокоды и статус заказа</li>
           <li>Иконка на телефоне — без App Store и Google Play</li>
         </ul>
-        <a class="btn btn-dark" href="demo/index.html" target="_blank" rel="noopener">Открыть демо на весь экран →</a>
+        <a class="btn btn-dark" id="demoLink" href="demo/index.html?d=bumbum" target="_blank" rel="noopener">Открыть демо на весь экран →</a>
       </div>
     </div>
   </section>
@@ -318,10 +343,10 @@
         </div>
       </div>
       <div class="steps">
-        <div class="step" data-reveal><h3>Обсуждаем задачу</h3><p>Созваниваемся на 20–30 минут, смотрим ваше заведение, кассу и что нужно гостям.</p></div>
-        <div class="step" data-reveal><h3>Показываем демо</h3><p>Собираем приложение с вашим меню и фото, чтобы вы увидели результат до оплаты.</p></div>
-        <div class="step" data-reveal><h3>Подключаем и тестируем</h3><p>Интеграция с кассой, оплата, пробные заказы вместе с вашим персоналом.</p></div>
-        <div class="step" data-reveal><h3>Запускаем и сопровождаем</h3><p>Помогаем рассказать гостям, обновляем приложение и отвечаем в Telegram.</p></div>
+        <div class="step" data-reveal><h3>Обсуждаем задачу</h3><p>Созваниваемся на 20–30 минут, смотрим, как вы работаете, какая касса и что нужно клиентам.</p></div>
+        <div class="step" data-reveal><h3>Показываем демо</h3><p>Собираем приложение с вашим каталогом и фото, чтобы вы увидели результат до оплаты.</p></div>
+        <div class="step" data-reveal><h3>Подключаем и тестируем</h3><p>Интеграция с кассой, оплата, пробные заказы вместе с вашими сотрудниками.</p></div>
+        <div class="step" data-reveal><h3>Запускаем и сопровождаем</h3><p>Помогаем рассказать клиентам, обновляем приложение и отвечаем в Telegram.</p></div>
       </div>
     </div>
   </section>
@@ -330,75 +355,33 @@
     <div class="wrap">
       <div class="head" data-reveal>
         <div>
-          <div class="kicker">Тарифы</div>
-          <h2>Фиксированная цена,<br>без процента с заказов</h2>
+          <div class="kicker">Стоимость</div>
+          <h2>Считаем под ваш проект</h2>
         </div>
-        <p class="lead">Разовая оплата за запуск и небольшая абонентская плата за сервер, обновления и поддержку. Первый месяц абонентской платы — бесплатно.</p>
+        <p class="lead">У всех разные задачи, поэтому цена индивидуальная. После короткого созвона назовём точную сумму. Процент с заказов не берём.</p>
       </div>
-      <div class="plans">
-        <div class="plan" data-reveal>
-          <h3>Старт</h3>
-          <p class="for">Для небольшого кафе, которое запускает свою доставку</p>
-          <div class="price">29 900 ₽</div>
-          <div class="monthly">+ 3 990 ₽ в месяц</div>
-          <ul>
-            <li>Приложение для заказов с вашим брендом</li>
-            <li>Меню с фото, доставка и самовывоз</li>
-            <li>Зона доставки и минимальная сумма</li>
-            <li>Заказы в Telegram и кабинете кафе</li>
-          </ul>
-          <a class="btn btn-line" href="#contact">Обсудить</a>
-        </div>
-        <div class="plan best" data-reveal>
-          <span class="badge">Чаще выбирают</span>
-          <h3>Стандарт</h3>
-          <p class="for">Для заведения с кассой, которому нужна полная автоматизация</p>
-          <div class="price">49 900 ₽</div>
-          <div class="monthly">+ 5 990 ₽ в месяц</div>
-          <ul>
-            <li>Всё из тарифа «Старт»</li>
-            <li>Интеграция с кассой: меню, стоп-лист, заказы</li>
-            <li>Онлайн-оплата по СБП и картой</li>
-            <li>Бонусы гостей, общие с залом</li>
-            <li>Статусы заказа для гостя</li>
-          </ul>
-          <a class="btn" href="#contact">Обсудить</a>
-        </div>
-        <div class="plan" data-reveal>
-          <h3>Под ключ</h3>
-          <p class="for">Для ресторанов и сетей, которым нужно больше, чем доставка</p>
-          <div class="price">от 79 900 ₽</div>
-          <div class="monthly">+ от 8 990 ₽ в месяц</div>
-          <ul>
-            <li>Всё из тарифа «Стандарт»</li>
-            <li>Бронирование столов или заказ по QR</li>
-            <li>Несколько точек и индивидуальный дизайн</li>
-            <li>Публикация в Google Play и App Store</li>
-          </ul>
-          <a class="btn btn-line" href="#contact">Обсудить</a>
-        </div>
+      <div class="factors">
+        <div data-reveal><h3>Что нужно</h3><p>Только заказы или ещё запись, бонусы, QR и онлайн-оплата.</p></div>
+        <div data-reveal><h3>Что подключить</h3><p>Касса, учёт или система записи, если они у вас есть.</p></div>
+        <div data-reveal><h3>Какой масштаб</h3><p>Одна точка или сеть, нужны ли Google Play и App Store.</p></div>
       </div>
-      <div class="price-note" data-reveal>
-        <span><b>Отдельно по желанию:</b> публикация в Google Play — 15 000 ₽, в App Store — 30 000 ₽</span>
-        <span><b>Доработки:</b> 2 000 ₽ в час, сумму согласуем заранее</span>
-      </div>
+      <a class="btn btn-dark" href="#contact">Узнать стоимость →</a>
     </div>
   </section>
 
   <section>
     <div class="wrap compare">
-      <div class="cmp-photo" data-reveal><img src="img/dining.jpg" alt="Гости в ресторане" loading="lazy"></div>
+      <div class="cmp-photo" data-reveal><img src="img/greenhouse.jpg" alt="Владелица цветочного хозяйства с планшетом" loading="lazy"></div>
       <div data-reveal>
         <div class="kicker">Почему своё приложение</div>
-        <h2>Агрегатор берёт процент с каждого заказа. Мы — нет.</h2>
+        <h2>Площадки берут процент с каждого заказа. Мы — нет.</h2>
         <div class="cmp-table">
-          <div class="cmp-row h"><span>300 заказов по 1 500 ₽</span><span>Агрегатор</span><span>МЕСТО</span></div>
+          <div class="cmp-row h"><span></span><span>Агрегатор</span><span>МЕСТО</span></div>
           <div class="cmp-row"><span>Комиссия с заказов</span><span>20–35%</span><span class="us">0%</span></div>
-          <div class="cmp-row"><span>Отдаёте в месяц</span><span>90–157 тыс. ₽</span><span class="us">5 990 ₽</span></div>
-          <div class="cmp-row"><span>Контакты гостей</span><span>у агрегатора</span><span class="us">у вас</span></div>
+          <div class="cmp-row"><span>Контакты клиентов</span><span>у агрегатора</span><span class="us">у вас</span></div>
           <div class="cmp-row"><span>Бонусы и акции</span><span>по их правилам</span><span class="us">по вашим</span></div>
         </div>
-        <p class="lead" style="margin-top:22px;font-size:15.5px">Расчёт по тарифу «Стандарт». Комиссия за онлайн-оплату идёт платёжному сервису: по СБП это около 0,4–0,7%.</p>
+        <p class="lead" style="margin-top:22px;font-size:15.5px">Комиссия за онлайн-оплату идёт платёжному сервису: по СБП это около 0,4–0,7%.</p>
       </div>
     </div>
   </section>
@@ -410,12 +393,13 @@
         <h2>Что обычно спрашивают</h2>
       </div>
       <div data-reveal>
-        <details><summary>Нужно ли приложение в App Store и Google Play?</summary><p>Нет. Гость открывает ссылку или QR-код и ставит приложение на телефон с иконкой — без магазинов, работает на iPhone и Android. Если нужна публикация в магазинах, сделаем отдельно.</p></details>
-        <details><summary>У нас не iiko. Получится подключить?</summary><p>Скорее всего да: работаем с iiko, r_keeper, Poster, Saby Presto, Frontpad и другими системами с открытым API. Если интеграция пока не нужна, заказы могут приходить в Telegram и в кабинет кафе.</p></details>
-        <details><summary>Куда приходят деньги за онлайн-оплату?</summary><p>Напрямую на расчётный счёт заведения. Договор с платёжным сервисом заключаете вы, мы только подключаем его к приложению. Через нас деньги не проходят.</p></details>
-        <details><summary>Сколько времени занимает запуск?</summary><p>Обычно около трёх недель с момента, как получаем меню и доступ для интеграции. Простой запуск без кассы — быстрее.</p></details>
-        <details><summary>Что входит в абонентскую плату?</summary><p>Сервер в России, обновления приложения, контроль интеграции и поддержка в Telegram. Данные гостей хранятся в России, как требует 152-ФЗ.</p></details>
-        <details><summary>Можно сначала посмотреть, как это будет выглядеть у нас?</summary><p>Да. Соберём демо с вашим меню и фото и покажем до того, как вы что-либо оплатите.</p></details>
+        <details><summary>Нужно ли приложение в App Store и Google Play?</summary><p>Нет. Клиент открывает ссылку или QR-код и ставит приложение на телефон с иконкой — без магазинов, работает на iPhone и Android. Если нужна публикация в магазинах, сделаем отдельно.</p></details>
+        <details><summary>Получится подключить нашу кассу?</summary><p>Скорее всего да: работаем с iiko, r_keeper, Poster, Saby Presto, Frontpad и другими системами с открытым API. Если интеграция пока не нужна, заказы могут приходить в Telegram и в ваш кабинет.</p></details>
+        <details><summary>Куда приходят деньги за онлайн-оплату?</summary><p>Напрямую на ваш расчётный счёт. Договор с платёжным сервисом заключаете вы, мы только подключаем его к приложению. Через нас деньги не проходят.</p></details>
+        <details><summary>Сколько времени занимает запуск?</summary><p>Обычно около трёх недель с момента, как получаем каталог и доступ для интеграции. Простой запуск без кассы — быстрее.</p></details>
+        <details><summary>Сколько это стоит?</summary><p>Зависит от задач: у кафе с кассой и у небольшого магазина они разные. Расскажите, что нужно, и мы посчитаем. Сумма фиксируется до начала работы.</p></details>
+        <details><summary>Что входит в сопровождение?</summary><p>Сервер в России, обновления приложения, контроль интеграции и поддержка в Telegram. Данные клиентов хранятся в России, как требует 152-ФЗ.</p></details>
+        <details><summary>Можно сначала посмотреть, как это будет выглядеть у нас?</summary><p>Да. Соберём демо с вашими товарами и фото и покажем до того, как вы что-либо оплатите.</p></details>
       </div>
     </div>
   </section>
@@ -423,16 +407,16 @@
   <section class="contact" id="contact">
     <div class="wrap">
       <div class="contact-box" data-reveal>
-        <div class="contact-photo"><img src="img/interior.jpg" alt="" loading="lazy"></div>
+        <div class="contact-photo"><img src="img/packing.jpg" alt="" loading="lazy"></div>
         <div class="contact-body">
           <div class="kicker" style="color:#e39b78">Связаться</div>
-          <h2>Расскажите о своём заведении</h2>
-          <p class="lead">Ответим в течение рабочего дня и предложим, с чего начать. Демо с вашим меню — бесплатно.</p>
+          <h2>Расскажите о своём бизнесе</h2>
+          <p class="lead">Ответим в течение рабочего дня и предложим, с чего начать. Демо с вашим каталогом — бесплатно.</p>
           <form class="form" id="form">
             <input class="field" name="name" placeholder="Как вас зовут" required>
             <input class="field" name="contact" placeholder="Телефон или Telegram" required>
-            <input class="field" name="place" placeholder="Название заведения и город">
-            <textarea class="field" name="message" rows="3" placeholder="Что хотите сделать: доставка, бронирование, QR…"></textarea>
+            <input class="field" name="place" placeholder="Чем занимаетесь и город">
+            <textarea class="field" name="message" rows="3" placeholder="Что хотите сделать: доставка, запись, бонусы…"></textarea>
             <button class="btn" type="submit">Отправить в Telegram →</button>
             <div class="status" id="status" aria-live="polite"></div>
           </form>
@@ -449,7 +433,7 @@
 
 <footer class="footer">
   <div class="wrap">
-    <span>© 2026 МЕСТО — приложения для кафе и ресторанов</span>
+    <span>© 2026 МЕСТО — приложения для бизнеса</span>
     <span>Новосибирск · работаем по всей России</span>
     <span>Фото: Unsplash</span>
   </div>
@@ -460,6 +444,11 @@
   fitPhones(); addEventListener("resize", fitPhones);
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll("[data-reveal]").forEach(el => io.observe(el));
+  document.getElementById("tabs").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll("#tabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    document.getElementById("demoFrame").src = document.getElementById("demoLink").href = "demo/index.html?d=" + b.dataset.d;
+  });
   const hdr = document.getElementById("hdr");
   addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 8), { passive: true });
   const links = document.getElementById("links");
@@ -468,7 +457,7 @@
   document.getElementById("form").addEventListener("submit", e => {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
-    const text = ["Заявка с сайта МЕСТО", "", "Имя: " + d.get("name"), "Контакт: " + d.get("contact"), "Заведение: " + (d.get("place") || "—"), "Задача: " + (d.get("message") || "—")].join("\n");
+    const text = ["Заявка с сайта МЕСТО", "", "Имя: " + d.get("name"), "Контакт: " + d.get("contact"), "Бизнес: " + (d.get("place") || "—"), "Задача: " + (d.get("message") || "—")].join("\n");
     document.getElementById("status").textContent = "Открываем Telegram с готовым сообщением…";
     window.open("https://t.me/samir_gafaroff?text=" + encodeURIComponent(text), "_blank", "noopener");
     e.currentTarget.reset();
