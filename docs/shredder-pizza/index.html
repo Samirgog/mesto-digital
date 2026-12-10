@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123d35">
+  <meta name="description" content="Меню Shredder Pizza в Новосибирске">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/shredder-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/shredder-icon.png">
+  <link rel="stylesheet" href="styles.css?v=13">
+  <script src="app.js?v=12" defer></script>
+  <title>Shredder Pizza</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="brand" href="#menu" aria-label="Shredder Pizza, меню">
+        <img src="assets/shredder-pizza-logo.jpeg" alt="Логотип Shredder Pizza">
+        <span>Shredder Pizza</span>
+      </a>
+      <button class="header-cart" id="open-cart" aria-label="Открыть корзину">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8.5h15l-1.2 12H5.7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+        <span id="header-count">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="screen menu-screen active" id="menu-screen" aria-label="Меню">
+        <div class="menu-topline"><h1>Меню</h1><span class="menu-location">Новосибирск</span></div>
+        <nav class="category-tabs" id="category-tabs" aria-label="Разделы меню" role="tablist"></nav>
+        <div class="chapter-meta"><span class="chapter-name" id="chapter-name">Пицца</span><span class="page-total" id="page-total">Блюдо 1 из 14</span></div>
+
+        <article class="comic-page" id="comic-page" aria-live="polite" aria-atomic="true"></article>
+
+        <div class="page-controls" aria-label="Листание меню">
+          <button class="page-button page-back" id="page-back" type="button">Назад</button>
+          <div class="page-progress"><div class="progress-track" role="progressbar" aria-label="Прогресс меню" aria-valuemin="1" aria-valuemax="14" aria-valuenow="1"><span id="progress-fill"></span></div></div>
+          <button class="page-button page-next" id="page-next" type="button">Дальше</button>
+        </div>
+        <p class="swipe-hint">Листай блюда свайпом</p>
+      </section>
+
+      <section class="screen cart-screen" id="cart-screen" aria-label="Корзина" hidden>
+        <div class="screen-heading"><button class="text-back" data-screen="menu-screen" type="button">К меню</button><h1>Корзина</h1></div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="empty-cart" id="empty-cart" hidden>
+          <div class="empty-mark" aria-hidden="true">+</div>
+          <h2>Здесь пока пусто</h2>
+          <p>Добавь блюдо из меню — оно появится здесь.</p>
+          <button class="action-button" data-screen="menu-screen" type="button">Открыть меню</button>
+        </div>
+        <div class="cart-bottom" id="cart-bottom" hidden>
+          <div class="total-row"><span>Итого</span><strong id="cart-total"></strong></div>
+          <button class="action-button action-wide" id="checkout-open" type="button">Перейти к оформлению</button>
+          <p class="demo-note">Демо заказа: данные не отправляются.</p>
+        </div>
+      </section>
+
+      <section class="screen checkout-screen" id="checkout-screen" aria-label="Оформление заказа" hidden>
+        <div class="screen-heading"><button class="text-back" data-screen="cart-screen" type="button">В корзину</button><h1>Оформление</h1></div>
+        <div class="checkout-card">
+          <div class="fulfilment-tabs" role="group" aria-label="Способ получения">
+            <button class="fulfilment active" data-fulfilment="pickup" type="button">Самовывоз</button>
+            <button class="fulfilment" data-fulfilment="delivery" type="button">Доставка</button>
+          </div>
+          <p class="fulfilment-note" id="fulfilment-note">Условия самовывоза нужно уточнить у заведения. Это демонстрация оформления.</p>
+          <form id="checkout-form">
+            <label>Имя<input name="name" autocomplete="name" required placeholder="Как к вам обращаться"></label>
+            <label>Телефон<input name="phone" type="tel" autocomplete="tel" required placeholder="+7 ___ ___-__-__"></label>
+            <label id="address-label" hidden>Адрес<input name="address" autocomplete="street-address" placeholder="Улица, дом, квартира"></label>
+            <label>Комментарий<textarea name="comment" rows="3" placeholder="Пожелания к заказу"></textarea></label>
+            <button class="action-button action-wide" type="submit">Завершить демо</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="screen place-screen" id="place-screen" aria-label="О заведении" hidden>
+        <div class="place-comic">
+          <img class="place-logo" src="assets/shredder-pizza-logo.jpeg" alt="Логотип Shredder Pizza">
+          <span class="place-stamp">SHREDDER PIZZA</span>
+          <h1>Заходи<br>в гости</h1>
+          <p>Пиццерия в Новосибирске. Адрес и телефон — в карточке заведения.</p>
+        </div>
+        <div class="place-details">
+          <a class="place-link" href="https://2gis.ru/novosibirsk/firm/70000001044850021" target="_blank" rel="noreferrer">
+            <span><small>АДРЕС</small><strong>Коммунистическая, 45 · 3 этаж</strong></span><span class="link-mark" aria-hidden="true">↗</span>
+          </a>
+          <a class="place-link" href="tel:+79930079567">
+            <span><small>ТЕЛЕФОН</small><strong>+7 993 007-95-67</strong></span><span class="link-mark" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="install-card">
+          <div><h2>Приложение под рукой</h2><p>Добавь Shredder Pizza на главный экран телефона.</p></div>
+          <button class="install-button" id="install-app" type="button">Установить</button>
+          <p class="install-help" id="install-help" hidden>В меню браузера выбери «Добавить на экран Домой».</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Разделы приложения">
+      <button class="nav-item active" data-screen="menu-screen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg><span>Меню</span></button>
+      <button class="nav-item" data-screen="cart-screen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8.5h15l-1.2 12H5.7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span>Корзина <b id="nav-count"></b></span></button>
+      <button class="nav-item" data-screen="place-screen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg><span>Заведение</span></button>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
